@@ -55,7 +55,7 @@ function App() {
           <div className="hero-visual">
             <div className="hero-image-glow"></div>
             <div className="hero-image">
-              <img src={profilePhoto} alt="Professional portrait" />
+              <img src={profilePhoto} alt="Portrait of Dharshan N., cybersecurity professional" />
             </div>
             <div className="hero-image-label">
               <span className="hero-status"></span>

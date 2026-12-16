@@ -98,7 +98,7 @@ function About() {
 
             <div className="console-footer">
               <span>THREAT VISIBILITY</span>
-              <div className="console-activity-bars" aria-label="Decorative activity visualization">
+              <div className="console-activity-bars" aria-hidden="true">
                 {Array.from({ length: 30 }, (_, index) => (
                   <i key={index} style={{ animationDelay: `${index * 45}ms` }} />
                 ))}

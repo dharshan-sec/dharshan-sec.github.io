@@ -21,15 +21,26 @@ function Navbar() {
     const updateActiveSection = () => {
       const marker = window.scrollY + 155
       let current = 'home'
+
       for (const { id } of navItems) {
         const section = document.getElementById(id)
-        if (section && section.getBoundingClientRect().top + window.scrollY <= marker) current = id
+
+        if (
+          section &&
+          section.getBoundingClientRect().top + window.scrollY <= marker
+        ) {
+          current = id
+        }
       }
+
       setActiveSection(current)
     }
+
     updateActiveSection()
+
     window.addEventListener('scroll', updateActiveSection, { passive: true })
     window.addEventListener('resize', updateActiveSection)
+
     return () => {
       window.removeEventListener('scroll', updateActiveSection)
       window.removeEventListener('resize', updateActiveSection)
@@ -41,6 +52,22 @@ function Navbar() {
 
     return () => {
       document.body.classList.remove('nav-menu-open')
+    }
+  }, [menuOpen])
+
+  useEffect(() => {
+    if (!menuOpen) return
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+      }
+    }
+
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown)
     }
   }, [menuOpen])
 
@@ -97,5 +124,3 @@ function Navbar() {
 }
 
 export default Navbar
-
-

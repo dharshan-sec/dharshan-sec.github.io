@@ -11,3 +11,10 @@ Cybersecurity-Portfolio-Backup-*/
 *.backup
 *.before-memory
 portfolio-fix-source.txt
+
+# Private keys, certificates and local logs
+*.pem
+*.key
+*.p12
+*.pfx
+*.log

@@ -1,5 +1,6 @@
 
 import { useState } from 'react'
+import { getTotalExperience } from '../utils/experience'
 import './AIAssistant.css'
 
 type Message = {
@@ -102,21 +103,23 @@ function getResponse(question: string): string {
     return profile.ciso
   }
 
-    if (has(
-    'career goal',
-    'career ambition',
-    'leadership',
-    'future plan',
-    'long-term goal',
-    'ambition',
-    'why ciso',
-    'become a ciso',
-    'suitable for leadership',
-    'security leadership',
-    'future ambition',
-    'where do you see yourself',
-    'leadership position'
-  )) {
+  if (
+    has(
+      'career goal',
+      'career ambition',
+      'leadership',
+      'future plan',
+      'long-term goal',
+      'ambition',
+      'why ciso',
+      'become a ciso',
+      'suitable for leadership',
+      'security leadership',
+      'future ambition',
+      'where do you see yourself',
+      'leadership position'
+    )
+  ) {
     return profile.goals
   }
 
@@ -140,57 +143,65 @@ function getResponse(question: string): string {
     return profile.internships
   }
 
-    if (has('education', 'degree', 'college', 'university', 'mca', 'bsc', 'study', 'studied', 'where did you study')) {
+  if (has('education', 'degree', 'college', 'university', 'mca', 'bsc', 'study', 'studied', 'where did you study')) {
     return profile.education
   }
 
-    if (has(
-    'responsibilit',
-    'daily work',
-    'day-to-day work',
-    'job role',
-    'job responsibility',
-    'what do you do',
-    'what does your work involve',
-    'typical day',
-    'daily activities',
-    'work on a daily basis',
-    'incident investigation',
-    'alert investigation',
-    'how do you investigate'
-  )) {
+  if (
+    has(
+      'responsibilit',
+      'daily work',
+      'day-to-day work',
+      'job role',
+      'job responsibility',
+      'what do you do',
+      'what does your work involve',
+      'typical day',
+      'daily activities',
+      'work on a daily basis',
+      'incident investigation',
+      'alert investigation',
+      'how do you investigate'
+    )
+  ) {
     return profile.responsibilities
   }
 
-      if (has('job title', 'designation', 'what is your title')) {
+  if (has('job title', 'designation', 'what is your title')) {
     return profile.jobTitle
   }
 
-    if (has(
-    'which companies',
-    'companies have you worked',
-    'companies did you work',
-    'list your companies',
-    'previous companies',
-    'work history',
-    'career history',
-    'where have you worked',
-    'name the companies',
-    'organisations have you worked',
-    'organizations have you worked',
-    'your employers'
-  )) {
+  if (
+    has(
+      'which companies',
+      'companies have you worked',
+      'companies did you work',
+      'list your companies',
+      'previous companies',
+      'work history',
+      'career history',
+      'where have you worked',
+      'name the companies',
+      'organisations have you worked',
+      'organizations have you worked',
+      'your employers'
+    )
+  ) {
     return 'I have worked with three organisations during my professional career: Tata Consultancy Services (TCS) as an L2 SOC Analyst, WPP IT as a Cybersecurity Operations Analyst, and Quadrasystems.net Private Limited as a SOC Analyst. Please refer to my Experience section for details of each role.'
   }
-  if (has(
-    'how many years',
-    'years of experience',
-    'total experience',
-    'how long have you worked',
-    'cybersecurity experience duration'
-  )) {
-    return 'I have approximately 3.7 years of professional experience in Security Operations, including alert investigation, threat analysis, incident escalation and enterprise security monitoring.'
+
+  if (
+    has(
+      'how many years',
+      'years of experience',
+      'total experience',
+      'how long have you worked',
+      'cybersecurity experience duration'
+    )
+  ) {
+    return `I have ${getTotalExperience()} of professional experience in Security Operations, including alert investigation, threat analysis, incident escalation and enterprise security monitoring.`
   }
+
   if (has('current employer', 'who employs you', 'which company employs')) {
     return profile.currentEmployer
   }
@@ -216,7 +227,7 @@ function getResponse(question: string): string {
     return profile.tcs
   }
 
-    if (has('wpp')) {
+  if (has('wpp')) {
     return profile.wpp
   }
 
@@ -236,23 +247,25 @@ function getResponse(question: string): string {
     return profile.cloud
   }
 
-    if (has(
-    'tool',
-    'tools',
-    'technology',
-    'technologies',
-    'software',
-    'platform',
-    'security products',
-    'security solutions',
-    'what products',
-    'which products',
-    'what do you use',
-    'what technologies',
-    'tools have you used',
-    'security stack',
-    'security toolset'
-  )) {
+  if (
+    has(
+      'tool',
+      'tools',
+      'technology',
+      'technologies',
+      'software',
+      'platform',
+      'security products',
+      'security solutions',
+      'what products',
+      'which products',
+      'what do you use',
+      'what technologies',
+      'tools have you used',
+      'security stack',
+      'security toolset'
+    )
+  ) {
     return profile.tools
   }
 
@@ -311,11 +324,12 @@ function getSuggestions(question: string): string[] {
   }
 
   return [
-    'Tell me about your cybersecurity experience',
-    'What security tools do you work with?',
-    'What are your career goals?',
+    'Tell me about my cybersecurity experience',
+    'What security tools do I work with?',
+    'What are my career goals?',
   ]
 }
+
 function AIAssistant() {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
@@ -325,6 +339,7 @@ function AIAssistant() {
       text: 'Hello! I am the Cyber Intelligence Assistant. Welcome to my portfolio. How can I help you explore my cybersecurity journey?',
     },
   ])
+
   const clearChat = () => {
     setMessages([
       {
@@ -334,22 +349,28 @@ function AIAssistant() {
     ])
     setInput('')
   }
-    const sendMessage = (question: string) => {
-    const trimmed = question.trim()
+
+  // Limit input length and chat history to prevent unbounded growth.
+  const sendMessage = (question: string) => {
+    const trimmed = question.trim().slice(0, 500)
     if (!trimmed) return
 
     const answer = getResponse(trimmed)
     const followUps = getSuggestions(trimmed)
 
-    setMessages((previous) => [
-      ...previous,
-      { role: 'user', text: trimmed },
-      {
-        role: 'assistant',
-        text: answer,
-        suggestions: followUps,
-      },
-    ])
+    setMessages((previous): Message[] => {
+      const updated: Message[] = [
+        ...previous,
+        { role: 'user', text: trimmed },
+        {
+          role: 'assistant',
+          text: answer,
+          suggestions: followUps,
+        },
+      ]
+
+      return updated.slice(-50)
+    })
 
     setInput('')
   }
@@ -369,11 +390,12 @@ function AIAssistant() {
               <span>PORTFOLIO ASSISTANT</span>
             </div>
 
-           <button
+            <button
               className="ai-clear"
               onClick={clearChat}
               aria-label="Clear chat"
               title="Clear chat"
+              type="button"
             >
               ↻
             </button>
@@ -404,12 +426,14 @@ function AIAssistant() {
               </div>
             ))}
           </div>
+
           {messages.length === 1 && (
             <div className="ai-suggestions">
               <span>EXPLORE THE PROFILE</span>
               {suggestions.map((suggestion) => (
                 <button
                   key={suggestion}
+                  type="button"
                   onClick={() => sendMessage(suggestion)}
                 >
                   {suggestion}
@@ -429,9 +453,11 @@ function AIAssistant() {
             <input
               value={input}
               onChange={(event) => setInput(event.target.value)}
+              maxLength={500}
               placeholder="Ask about my profile..."
               aria-label="Message the portfolio assistant"
             />
+
             <button type="submit" aria-label="Send message" disabled={!input.trim()}>
               ↑
             </button>
@@ -448,6 +474,7 @@ function AIAssistant() {
         onClick={() => setIsOpen((open) => !open)}
         aria-label={isOpen ? 'Close AI assistant' : 'Open AI assistant'}
         aria-expanded={isOpen}
+        type="button"
       >
         {isOpen ? (
           <span className="ai-launcher-close">×</span>
